@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>영어 발음 및 쉐도잉 연습기 DAY_01_v3 (안정화)</title>
+    <title>Speak Up</title>
     <!-- Tailwind CSS CDN 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Inter 및 Noto Sans KR 폰트 로드 -->
@@ -76,30 +76,7 @@
     <!-- 상단 헤더: 제목 및 언어/목소리 선택기 -->
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <!-- 앱 타이틀 및 Zero-Token 배지 -->
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center flex-wrap gap-2">
-                            <h1 class="text-base sm:text-lg font-bold tracking-tight">영어 발음 및 쉐도잉 연습기</h1>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                토큰 0원 · 브라우저 내장
-                            </span>
-                        </div>
-                        <p class="text-xs text-slate-400">안드로이드 크롬 &amp; PC 지원 · 속도/반복/쉐도잉 · 마이크 발음 비교</p>
-                    </div>
-                </div>
-
-                <!-- 모바일/태블릿 빠른 안내 버튼 -->
-                <button type="button" onclick="toggleGuideModal(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition shrink-0">
-                    사용 안내
-                </button>
-            </div>
+            <h1 class="text-lg font-bold tracking-tight">Speak Up</h1>
 
             <!-- 언어 및 목소리 선택 컨트롤 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -281,7 +258,7 @@
             <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 <p><strong class="text-slate-900">1. 토큰 소모 0원:</strong> 외부 AI 서버 호출 없이 브라우저 내장 음성 합성(<code>speechSynthesis</code>), 음성 인식(<code>SpeechRecognition</code>), 마이크 녹음(<code>MediaRecorder</code>)으로만 동작합니다.</p>
                 <p><strong class="text-slate-900">2. 다양한 목소리 추가:</strong> 안드로이드 폰에서는 <em>설정 &gt; 일반 &gt; 글자 읽어주기(TTS)</em>에서, Windows PC에서는 <em>설정 &gt; 시간 및 언어 &gt; 음성</em>에서 언어팩을 추가한 뒤 상단 새로고침(↻)을 누르세요.</p>
-                <p><strong class="text-slate-900">3. 발음 인식 &amp; 연속 비교:</strong> <em>발음 인식</em>으로 단어 일치율(%)을 확인하고, <em>녹음</em> 후 <em>원어민→내 발음 비교</em> 버튼으로 두 음성을 이어 들으며 억양을 비교할 수 있습니다.</p>
+                <p><strong class="text-slate-900">3. 연습:</strong> <em>재생</em>으로 듣고, <em>녹음</em>/<em>정지</em>로 내 목소리를 들어 보고, <em>확인</em>을 누른 뒤 말하면 일치율(%)이 나옵니다.</p>
                 <p><strong class="text-slate-900">4. 마이크 권한:</strong> HTTPS 또는 로컬 호스트 환경에서 브라우저의 마이크 권한을 허용해야 녹음 및 음성 인식이 작동합니다.</p>
             </div>
             <div class="pt-2 flex justify-end">
@@ -763,11 +740,9 @@
                     comparisonHtml = `
                         <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-slate-700">발음 인식 비교 결과</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeColor}">단어 인식률 ${accuracy}%</span>
+                                <span class="text-xs font-bold text-slate-700">확인 결과</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeColor}">일치율 ${accuracy}%</span>
                             </div>
-                            <div class="text-sm leading-relaxed flex flex-wrap gap-1">${wordsSpans}</div>
-                            <p class="text-xs text-slate-500">인식된 음성: <span class="text-slate-700 font-medium">"${escapeHtml(transcript || '인식된 내용 없음')}"</span></p>
                         </div>
                     `;
                 }
@@ -787,7 +762,7 @@
                             </div>
                         </div>
 
-                        <!-- 발음 인식 비교 결과 영역 -->
+                        <!-- 확인 결과 영역 -->
                         ${comparisonHtml}
 
                         <!-- 녹음 파일 개별 재생 바 -->
@@ -799,13 +774,19 @@
                         ` : ''}
 
                         <!-- 하단: 터치 친화적 연습 액션 버튼들 (모두 min-h-[44px]) -->
-                        <div class="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-3 gap-2">
                             <!-- 1. 문장 듣기 (반복 설정 반영) -->
                             <button type="button" onclick="playSingleSentence(${idx})" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-blue-200 transition cursor-pointer">
                                 <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M8 5v14l11-7z"></path>
                                 </svg>
-                                <span>문장 듣기</span>
+                                <span>재생</span>
+                            </button>
+
+                            <!-- 3. 내 목소리 녹음 -->
+                            <button type="button" onclick="toggleRecording(${idx})" class="min-h-[44px] px-3 py-2.5 rounded-xl ${isRecording ? 'bg-rose-600 text-white border-rose-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'} font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border transition cursor-pointer">
+                                ${isRecording ? '<span class="w-2.5 h-2.5 rounded-full bg-white recording-dot shrink-0"></span>' : '<span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>'}
+                                <span>${isRecording ? '정지' : '녹음'}</span>
                             </button>
 
                             <!-- 2. 발음 인식 비교 -->
@@ -813,21 +794,7 @@
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
-                                <span>${isRecognizing ? '다 말했어요' : '발음 인식'}</span>
-                            </button>
-
-                            <!-- 3. 내 목소리 녹음 -->
-                            <button type="button" onclick="toggleRecording(${idx})" class="min-h-[44px] px-3 py-2.5 rounded-xl ${isRecording ? 'bg-rose-600 text-white border-rose-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'} font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border transition cursor-pointer">
-                                ${isRecording ? '<span class="w-2.5 h-2.5 rounded-full bg-white recording-dot shrink-0"></span>' : '<span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>'}
-                                <span>${isRecording ? '녹음 정지' : '녹음'}</span>
-                            </button>
-
-                            <!-- 4. 원어민 -> 내 발음 순차 비교 재생 -->
-                            <button type="button" onclick="playSequentialComparison(${idx})" ${!hasRecording ? 'disabled' : ''} class="min-h-[44px] px-3 py-2.5 rounded-xl ${hasRecording ? 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-700 cursor-pointer' : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'} font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border transition">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
-                                </svg>
-                                <span>원어민→내 발음</span>
+                                <span>${isRecognizing ? '말하기 끝' : '확인'}</span>
                             </button>
                         </div>
                     </article>
@@ -1099,12 +1066,12 @@
                         state.mediaRecorder = null;
                         setActiveCard(-1);
                         renderSentenceCards();
-                        showStatusBanner(`${index + 1}번 문장 녹음이 저장되었습니다. '기준 음성→내 녹음'으로 비교해 보세요.`, 'success');
+                        showStatusBanner(`${index + 1}번 문장 녹음이 저장되었습니다. 아래 재생 바에서 들어 보세요.`, 'success');
                     }
                 };
 
                 recorder.start();
-                showStatusBanner(`${index + 1}번 문장 녹음 중입니다. 다 읽으신 후 '녹음 정지'를 눌러주세요.`, 'error', true);
+                showStatusBanner(`${index + 1}번 문장 녹음 중입니다. 다 읽으신 후 '정지'를 눌러주세요.`, 'error', true);
             } catch (err) {
                 if (stream) stream.getTracks().forEach(track => track.stop());
                 if (requestId !== state.recordingRequestId) return;
@@ -1226,7 +1193,7 @@
                     const transcript = Array.from(event.results, r => r[0].transcript).join(' ');
                     const evaluation = evaluatePronunciation(targetSentence.text, transcript);
                     state.sentences[index].recognitionResult = evaluation;
-                    showStatusBanner(`단어 인식률: ${evaluation.accuracy}%`, evaluation.accuracy >= 70 ? 'success' : 'warn');
+                    showStatusBanner(`일치율: ${evaluation.accuracy}%`, evaluation.accuracy >= 70 ? 'success' : 'warn');
                 };
 
                 recognition.onerror = (event) => {
